@@ -66,3 +66,35 @@ SSH command with PATH set:
 ssh walleyford@100.123.166.7 "export PATH=/usr/local/bin:/opt/homebrew/bin:\$PATH && GH_TOKEN='ghp_...' gh auth status"
 ```
 <!-- END:mac-ssh -->
+
+<!-- BEGIN:mac-browser-skill -->
+
+## Mac Browser Interaction Skill
+
+**Prerequisite:** Tailscale must be running on the Mac BEFORE attempting SSH.
+
+### Mac SSH Access
+```bash
+# On Mac (Jason's terminal), run FIRST:
+sudo /opt/homebrew/bin/tailscaled --state=/var/lib/tailscale/tailscaled.state
+
+# Then SSH will work:
+ssh walleyford@100.123.166.7 "command"
+```
+
+### Browser Interaction via Mac
+1. Open tabs in Mac Chrome (ChatGPT, Claude, etc) - leave them open
+2. Use SSH to interact via AppleScript:
+```bash
+# Get current URL
+ssh walleyford@100.123.166.7 "osascript -e 'tell app \"Chrome\" to get URL of active tab of window 1'"
+
+# Get page content
+ssh walleyford@100.123.166.7 "osascript -e 'tell app \"Chrome\" to get text of active tab of window 1'"
+```
+
+### Testing SSH
+```bash
+ssh walleyford@100.123.166.7 "echo test"
+```
+If this times out → Tailscale not running on Mac.

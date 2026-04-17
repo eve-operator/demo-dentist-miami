@@ -20,7 +20,11 @@
 - [x] Demo site: Salon (salon/index.html)  
 - [x] Demo site: Plumber (plumber/index.html)
 - [x] Service landing page (miami-web-design/index.html)
-- [ ] Find direct contact names/emails for top 50 leads
+- [x] Find direct contact names/emails for top 50 leads
+- [x] 5 demo sites deployed (restaurant, salon, plumber, dentist, mover)
+- [x] All demos have testimonials + mobile-first + professional styling
+- [x] Lead Generation Playbook (LEAD_GENERATION_PLAYBOOK.md)
+- [x] Mac SSH Playbook (MAC_SSH_PLAYBOOK.md)
 - [ ] Connect Render account for scraper API deployment
 - [ ] Start outreach
 
