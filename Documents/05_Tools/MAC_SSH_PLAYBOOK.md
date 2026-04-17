@@ -13,9 +13,23 @@ SSH to the Mac lets me:
 
 ---
 
-## Step-by-Step SSH Access
+## CORRECT Step-by-Step SSH Access
 
-### Phase 1: Jason's Mac (MUST RUN FIRST)
+### Phase 1: Eve's Sandbox (RUN FIRST - Already Done)
+
+```bash
+# Eve runs this on HER sandbox (ALREADY RUNNING):
+tailscale up
+
+# Verify:
+tailscale status
+```
+
+Eve's status should show "active; relay" 
+
+---
+
+### Phase 2: Jason's Mac (MUST RUN)
 
 Jason runs this in his Mac terminal:
 
@@ -23,17 +37,17 @@ Jason runs this in his Mac terminal:
 # 1. Start Tailscale (required for network connectivity)
 sudo /opt/homebrew/bin/tailscaled --state=/var/lib/tailscale/tailscaled.state
 
-# 2. Verify it's running
+# 2. Verify it's running - shows "active; relay"
 tailscale status
 ```
 
-**Expected output:** Should show "Tailscale is running"
+**Expected output:** Should show "active; relay" next to his Mac
 
 ---
 
-### Phase 2: From Eve (Sandbox)
+### Phase 3: From Eve (Sandbox)
 
-Once Jason confirms Tailscale is running:
+Once Jason confirms Tailscale is running with `tailscale status`:
 
 ```bash
 # 3. Test SSH connection
@@ -45,36 +59,28 @@ ssh walleyford@100.123.166.7 "export PATH=/usr/local/bin:/opt/homebrew/bin:\$PAT
 
 ---
 
+## Current Status
+
+- [x] Eve's Tailscale: RUNNING
+- [ ] Jason's Tailscale: OFFLINE (needs to start)
+- [ ] SSH: Waiting for Jason's Tailscale to start
+
+---
+
 ## Verification Commands
 
 | Check | Command | Expected |
 |-------|---------|----------|
-| Tailscale running (Mac) | `tailscale status` | "Running" or "Online" |
+| Eve Tailscale running | `tailscale status` | Shows "active; relay" |
+| Jason Tailscale running | Jason runs `tailscale status` | Shows "active; relay" for his Mac |
 | SSH reaches Mac | `ssh walleyford@100.123.166.7 "echo test"` | Returns "test" |
 | gh CLI works | `ssh walleyford@100.123.166.7 "gh --version"` | Returns gh version |
 
 ---
 
-## Troubleshooting
+## The Key Point
 
-| Problem | Fix |
-|---------|-----|
-| "Connection timed out" | Jason not running Tailscale. Ask him to start it. |
-| "Permission denied" | Check ~/.ssh keys or use password |
-| "gh: command not found" | Add `PATH=/usr/local/bin:/opt/homebrew/bin:$PATH` |
+**Jason:** You need to RUN tailscale on YOUR Mac (the one you want me to connect to).
+**Eve:** Already has tailscale running on sandbox.
 
----
-
-## Current Status
-
-- [ ] Tailscale needs to be RUNNING on Mac before SSH works
-- [ ] Verified working from Jason's side  
-- [ ] Not working from Eve sandbox yet - times out with 'Connection timed out'
-
-### Suspected Issue
-Network path from sandbox (90803e3df31368) to 100.123.166.7:22 may be blocked in sandbox network.
-
-### Next Steps
-1. Jason runs Tailscale
-2. Jason runs verification commands and confirms success
-3. Investigate network path
+If Jason's Tailscale is showing "offline" in `tailscale status` output, that's why SSH fails.
