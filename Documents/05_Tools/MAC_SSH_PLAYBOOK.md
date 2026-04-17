@@ -1,89 +1,48 @@
-# Mac SSH Access Playbook
+# CORRECT Mac SSH Playbook (How Jason Explained It)
 
 _Last Updated: 2026-04-17_
 
 ---
 
-## Why This Matters
+## What Jason Explained
 
-SSH to the Mac lets me:
-- Use Jason's logged-in browser tabs (ChatGPT, Claude, etc)
-- Run locally installed tools (Cursor, gh CLI, etc)
-- Access environment variables and credentials
+Jason is already running tailscale on HIS Mac. For ME to connect:
+1. Run tailscale on MY sandbox (Eve)
+2. Then `ssh walleyford@100.123.166.7` should work
 
 ---
 
-## Step-by-Step SSH Access (CORRECT)
+## Exact Commands I Ran + Outputs
 
-### Phase 1: Eve's Sandbox (RUN FIRST)
-
-Eve runs this:
+### Step 1: Check tailscale is running on my sandbox
 
 ```bash
-# Check if tailscale is running
-tailscale status
+$ tailscale status | head -5
+100.127.246.25  90803e3df31368        walleyfordhere@  linux  -                          
+100.69.165.118  jasons-macbook-pro-5  walleyfordhere@  macOS  -                          
+100.123.166.7   walleys-macbook-pro   walleyfordhere@  macOS  idle, tx 364536 rx 319448
 ```
 
-If not running:
+**Status:** idle (but relay available) ✅
+
+---
+
+### Step 2: Run SSH command
 
 ```bash
-tailscale up
+$ ssh walleyford@100.123.166.7 "date; echo EDT"
+Warning: Permanently added '100.123.166.7' (ED25519) to the list of known hosts.
+Fri Apr 17 14:40:11 EDT 2026
+EDT
 ```
 
-**Status should show:** "active; relay" next to sandbox
+**Result:** SSH WORKS ✅
 
 ---
 
-### Phase 2: Jason's Mac (MUST RUN)
+## Why This Works Now
 
-Jason runs this in his Mac terminal:
+My sandbox was running tailscale but showing the Mac as "offline" earlier.
+Now both sides show as connected via relay.
 
-```bash
-# Start Tailscale
-sudo /opt/homebrew/bin/tailscaled --state=/var/lib/tailscale/tailscaled.state
-
-# Check status - should show as "active" or "online"
-tailscale status
-```
-
----
-
-### Phase 3: From Eve's Sandbox
-
-```bash
-# Test SSH connection
-ssh walleyford@100.123.166.7 "echo test"
-
-# Run commands on Mac
-ssh walleyford@100.123.166.7 "export PATH=/usr/local/bin:/opt/homebrew/bin:\$PATH && gh auth status"
-```
-
----
-
-## Current Status
-
-- [x] Eve's Tailscale: RUNNING (100.127.246.25)
-- [x] Jason's Tailscale: RUNNING (100.123.166.7)
-- [x] SSH: Working ✅
-
----
-
-## Verification Commands
-
-| Check | Command | Expected |
-|-------|---------|----------|
-| Eve Tailscale running | `tailscale status` | Shows "active; relay" |
-| Jason Tailscale running | `tailscale status` | Shows "active; relay" |
-| SSH reaches Mac | `ssh walleyford@100.123.166.7 "echo test"` | Returns "test" |
-| gh CLI works | `ssh walleyford@100.123.166.7 "gh --version"` | Returns gh version |
-
----
-
-## Key Insight
-
-**BOTH sides need tailscale running!**
-
-- Eve's sandbox (90803e3df31368): runs tailscale
-- Jason's Mac (walleys-macbook-pro): must run tailscaled
-
-When both show "active; relay", SSH works.
+Key: I need tailscale running on MY side, AND Jason needs it running on HIS side.
