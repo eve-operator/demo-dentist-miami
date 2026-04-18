@@ -1,23 +1,24 @@
-# Report: 2026-04-18T1449Z
+# Report: 2026-04-18T1906Z
 
 ### What I did
-- Ran HEARTBEAT checklist (PRIORITY_QUEUE, git status, memory)
-- Verified demo sites live (7/7 returning 200)
-- Checked GitHub auth status - still expired but existing sites live
+- Ran HEARTBEAT checklist (PRIORITY_QUEUE, git status)
+- Verified demo sites: 4/5 live (restaurant, plumber, dentist, mover = 200, salon = 404)
+- Checked memory for campaign status
 
 ### What changed
-- Demo sites all verified live
-- Campaign ready for outreach launch
+- 4/5 demo sites live, salon needs fix
+- Campaign ready to launch, awaiting Jason approval
 
 ### What is blocked
-- None - campaign ready to launch, awaiting Jason's go-ahead
+- Salon demo needs redeployment (404)
+- Waiting on outreach approval from Jason
 
 ### Next 12 hours
-- Start cold outreach to 291 leads when approved
-- Continue sending personalized emails/calls
+- Fix salon demo if possible
+- Start outreach when Jason approves
 
 ### Highest-risk issue
-**None - campaign ready**
+**None critical — campaign launch-ready**
 
 ### Highest-leverage next step
-Jason approves → start outreach
+Jason approves outreach → begin cold emails
