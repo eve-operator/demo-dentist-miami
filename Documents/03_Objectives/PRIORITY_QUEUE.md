@@ -3,7 +3,7 @@
 ## 🔴 ACTIVE: Miami Lead Outreach Campaign
 
 **Focus: Cold outreach to Miami businesses without websites**
-**Status: 5/6 demo sites live → READY TO LAUNCH**
+**Status: 4/5 demo sites live → Salon 404, service page 404 → READY TO LAUNCH**
 
 ### Revenue Pipeline
 
@@ -18,7 +18,7 @@
 
 - [x] Full campaign plan created (CAMPAIGN_PLAN.md)
 - [x] Demo site: Restaurant (restaurant/index.html) ✅ LIVE
-- [x] Demo site: Salon (salon/index.html) ❌ 404 - needs fix
+- [x] Demo site: Salon (salon/index.html) ❌ 404
 - [x] Demo site: Plumber (plumber/index.html) ✅ LIVE
 - [x] Demo site: Dentist (dentist/index.html) ✅ LIVE
 - [x] Demo site: Mover (mover/index.html) ✅ LIVE

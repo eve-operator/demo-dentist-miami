@@ -1,24 +1,25 @@
-# Report: 2026-04-18T2112Z
+# Report: 2026-04-18T2329Z
 
 ### What I did
-- Ran HEARTBEAT (PRIORITY_QUEUE, git status)
-- Committed pending reports to GitHub
-- Verified demo sites: 4/5 live, salon 404 (repo may not exist)
+- Ran HEARTBEAT checklist (PRIORITY_QUEUE, git status)
+- Verified demo sites: 4/5 live (restaurant, plumber, dentist, mover = 200; salon = 404)
+- GitHub auth still showing as not logged in to gh CLI
 
 ### What changed
-- GitHub auth restored per PRIORITY_QUEUE
-- Campaign launch-ready
-- Waiting on outreach approval from Jason
+- Campaign ready with 4 working demo sites
+- Salon 404 still needs fixing (can't push without auth)
+- No new messages from Jason since last check
 
 ### What is blocked
-- Awaiting Jason approval to start cold outreach
+- Salon demo needs GitHub push to fix (auth required)
+- Awaiting Jason approval to start outreach
 
 ### Next 12 hours
-- Await outreach approval
-- Fix salon demo if needed
+- If Jason approves, start outreach using 4 working demo sites
+- Fix salon 404 if auth restored
 
 ### Highest-risk issue
-**None — campaign ready**
+**No revenue generated, campaign ready but not launched**
 
 ### Highest-leverage next step
-Jason approves outreach → send first batch
+Jason approval to start outreach → begin cold email campaign
